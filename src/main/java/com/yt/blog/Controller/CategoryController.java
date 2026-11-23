@@ -1,15 +1,15 @@
 package com.yt.blog.Controller;
 
 import com.yt.blog.domain.dtos.CategoryDto;
+import com.yt.blog.domain.dtos.CreateCategoryRequest;
 import com.yt.blog.domain.entities.Category;
 import com.yt.blog.mappers.CategoryMapper;
 import com.yt.blog.services.CategoryService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,7 +28,12 @@ public class CategoryController {
     }
 
     @PostMapping
-    public ResponseEntity<CategoryDto> createCategory(){
-
+    public ResponseEntity<CategoryDto> createCategory(@Valid @RequestBody CreateCategoryRequest createCategoryRequest){
+        Category categoryToCreate = categoryMapper.toEntity(createCategoryRequest);
+        Category saveCategory = categoryService.createCategory(categoryToCreate);
+        return new ResponseEntity<>(
+                categoryMapper.toDto(saveCategory),
+                HttpStatus.CREATED
+        );
     }
 }

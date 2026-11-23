@@ -2,6 +2,7 @@ package com.yt.blog.mappers;
 
 import com.yt.blog.domain.PostStatus;
 import com.yt.blog.domain.dtos.CategoryDto;
+import com.yt.blog.domain.dtos.CreateCategoryRequest;
 import com.yt.blog.domain.entities.Category;
 import com.yt.blog.domain.entities.Post;
 import org.mapstruct.Mapper;
@@ -15,6 +16,8 @@ import java.util.List;
 public interface CategoryMapper {
     @Mapping(target = "postCount", source = "posts", qualifiedByName = "calculatePostCount")
     CategoryDto toDto(Category category);
+
+    Category toEntity(CreateCategoryRequest createCategoryRequest);
     @Named("calculatePostCount")
     default long calculatePostCount(List<Post> posts){
         if(null == posts){
