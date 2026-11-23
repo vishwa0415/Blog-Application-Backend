@@ -1,0 +1,9 @@
+package com.yt.blog.services;
+
+import com.yt.blog.domain.entities.Category;
+
+import java.util.List;
+
+public interface CategoryService {
+    List<Category> listCategories();
+}
