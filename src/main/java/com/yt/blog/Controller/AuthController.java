@@ -22,7 +22,7 @@ public class AuthController {
         String tokenValue = authenticationService.generateToken(userDetails);
       AuthResponse authResponse =  AuthResponse.builder()
               .token(tokenValue)
-              .expiresIn(86400L)
+              .expiresIn(86400000L)
               .build();
         return ResponseEntity.ok(authResponse);
 
