@@ -3,6 +3,7 @@ package com.yt.blog.services.impl;
 import com.yt.blog.domain.entities.Category;
 import com.yt.blog.repositories.CategoryRepository;
 import com.yt.blog.services.CategoryService;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
@@ -41,5 +42,12 @@ public class CategoryServiceImpl implements CategoryService {
             }
             categoryRepository.deleteById(id);
         }
+    }
+
+    @Override
+    public Category getCategoryById(UUID id) {
+       return categoryRepository.findById(id)
+                .orElseThrow(()-> new EntityNotFoundException("Category not found with id" + id));
+
     }
 }

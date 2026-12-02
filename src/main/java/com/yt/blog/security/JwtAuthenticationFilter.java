@@ -38,7 +38,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
     }catch(Exception ex){
-            //no need throw exception. just dont authenticate the user
+            //no need throw exception. just don't authenticate the user
             log.warn("recieved invalid auth token");
     }
         filterChain.doFilter(request,response);
@@ -57,4 +57,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 
     }
-}
+
