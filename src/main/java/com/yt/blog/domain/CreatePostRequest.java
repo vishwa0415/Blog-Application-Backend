@@ -1,6 +1,5 @@
 package com.yt.blog.domain;
 
-import jakarta.persistence.SecondaryTable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

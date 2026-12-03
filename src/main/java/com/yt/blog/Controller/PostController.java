@@ -1,14 +1,19 @@
 package com.yt.blog.Controller;
 
 import com.yt.blog.domain.CreatePostRequest;
+import com.yt.blog.domain.UpdatePostRequest;
 import com.yt.blog.domain.dtos.CreatePostRequestDto;
 import com.yt.blog.domain.dtos.PostDto;
+import com.yt.blog.domain.dtos.UpdatePostRequestDto;
 import com.yt.blog.domain.entities.Post;
 import com.yt.blog.domain.entities.User;
 import com.yt.blog.mappers.PostMapper;
 import com.yt.blog.services.PostService;
 import com.yt.blog.services.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.sql.Update;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -42,11 +47,19 @@ public class PostController {
     }
 
     @PostMapping
-    public ResponseEntity<PostDto> createPost(@RequestBody CreatePostRequestDto createPostRequestDto, @RequestAttribute UUID userId){
+    public ResponseEntity<PostDto> createPost( @Valid @RequestBody CreatePostRequestDto createPostRequestDto, @RequestAttribute UUID userId){
         User loggedInUser = userService.getUserById(userId);
         CreatePostRequest createPostRequest = postMapper.toCreatePostRequest(createPostRequestDto);
         Post createdPost = postService.createPost(loggedInUser, createPostRequest);
         PostDto createdPostDto = postMapper.toDto(createdPost);
         return new ResponseEntity<>(createdPostDto, HttpStatus.CREATED);
+    }
+
+    @PutMapping(path = "/{id}")
+    public ResponseEntity<PostDto> updatePost(@PathVariable UUID id,@Valid @RequestBody UpdatePostRequestDto updatePostRequestDto){
+        UpdatePostRequest updatePostRequest = postMapper.toUpdatePostRequest(updatePostRequestDto);
+        Post updatedPost = postService.updatePost(id,updatePostRequest);
+        PostDto updatedPostDto = postMapper.toDto(updatedPost);
+        return ResponseEntity.ok(updatedPostDto);
     }
 }
