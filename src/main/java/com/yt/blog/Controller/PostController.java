@@ -49,8 +49,13 @@ public class PostController {
     @PostMapping
     public ResponseEntity<PostDto> createPost( @Valid @RequestBody CreatePostRequestDto createPostRequestDto, @RequestAttribute UUID userId){
         User loggedInUser = userService.getUserById(userId);
+        System.out.println("DTO Status: " +
+                createPostRequestDto.getStatus());
         CreatePostRequest createPostRequest = postMapper.toCreatePostRequest(createPostRequestDto);
+        System.out.println("Mapped Status: " +
+                createPostRequest.getStatus());
         Post createdPost = postService.createPost(loggedInUser, createPostRequest);
+
         PostDto createdPostDto = postMapper.toDto(createdPost);
         return new ResponseEntity<>(createdPostDto, HttpStatus.CREATED);
     }
@@ -72,8 +77,10 @@ public class PostController {
     }
 
 
-//    @DeleteMapping
-//    public  ResponseEntity<Void> deletePost(@PathVariable UUID id){
-//
-//    }
+    @DeleteMapping(path = "/{id}")
+    public  ResponseEntity<Void> deletePost(@PathVariable UUID id){
+        postService.deletePost(id);
+        return ResponseEntity.noContent().build();
+
+    }
 }

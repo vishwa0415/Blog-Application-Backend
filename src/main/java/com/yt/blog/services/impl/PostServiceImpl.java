@@ -80,6 +80,8 @@ public class PostServiceImpl implements PostService {
         newPost.setTitle(createPostRequest.getTitle());
         newPost.setContent(createPostRequest.getContent());
         newPost.setStatus(createPostRequest.getStatus());
+        System.out.println("Entity Status: " +
+                newPost.getStatus());
         newPost.setAuthor(user);
 
         newPost.setReadingTime(calculateReadingTime(createPostRequest.getContent()));
@@ -121,10 +123,11 @@ public class PostServiceImpl implements PostService {
         return postRepository.save(existingPost);
     }
 
-//    @Override
-//    public void deletePost(UUID id) {
-//        Post post = getPost(id)
-//    }
+    @Override
+    public void deletePost(UUID id) {
+        Post post = getPost(id);
+        postRepository.delete(post);
+    }
 
     private Integer calculateReadingTime(String content){
         if (content == null || content.isEmpty()){
