@@ -1,5 +1,6 @@
 package com.yt.blog.domain.dtos;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.yt.blog.domain.PostStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -35,5 +36,6 @@ public class CreatePostRequestDto {
     private Set<UUID> tagIds =new HashSet<>();
 
     @NotNull(message = "Status is required")
-    private PostStatus PostStatus;
+
+    private PostStatus status;
 }
